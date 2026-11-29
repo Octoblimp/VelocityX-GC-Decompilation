@@ -1,4 +1,4 @@
-# HotWheels (HOTWHE) decompilation
+# Hot Wheels: Velocity X (HOTWHE) decompilation
 
 Started from scratch with [decompdecomp](https://github.com/n-delic/decompdecomp) on [dtk-template](https://github.com/encounter/dtk-template),
 the layout GameCube and Wii decomps use. Every build rebuilds `main.dol` and checks it against your copy, byte for byte.
