@@ -1,0 +1,30 @@
+# Made by decompdecomp. See config.example.yml for every option.
+object_base: orig/HOTWHE
+object: sys/main.dol
+hash: 227ec09f53e56159b836a4180f85efacde495db6
+symbols: config/HOTWHE/symbols.txt
+splits: config/HOTWHE/splits.txt
+mw_comment_version: 10
+detect_objects: true
+detect_strings: true
+write_asm: true
+# targsupp.s was assembled, so its unreferenced traps were never dead-stripped
+force_active:
+  - TRKOpenFile
+  - TRKPositionFile
+# THPAudioDecode.c: unreferenced .bss/.sbss the original link kept
+  - AudioDecodeUnused
+  - AudioDecodeUnused1
+  - AudioDecodeUnused2
+  - AudioDecodeUnused3
+# Large SDK data tables, written as headers at build time (not committed)
+extract:
+  - symbol: __AXCompressorTable
+    header: dolphin/ax/__AXCompressorTable.inc
+    header_type: raw
+  - symbol: axDspSlave
+    header: dolphin/ax/axDspSlave.inc
+    header_type: raw
+  - symbol: rawData
+    header: FileManager/rawData.inc
+    header_type: raw
